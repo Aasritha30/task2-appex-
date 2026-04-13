@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+
+<style>
+    body {
+        font-family: Arial;
+        margin: 0;
+        background: #eef2f3;
+    }
+
+    header {
+        background: #2c7a7b;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .container {
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .box {
+        background: white;
+        padding: 20px;
+        width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+    }
+
+    button {
+        background: #2c7a7b;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #225e5f;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px;
+        margin: 5px 0;
+        background: #ddd;
+        border-radius: 5px;
+    }
+
+    /* Priority colors */
+    .high { background: #ff6b6b; }
+    .medium { background: #ffd166; }
+    .low { background: #06d6a0; }
+
+    /* Responsive */
+    @media(max-width:600px){
+        .box {
+            width: 90%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Student Task Manager</h2>
+</header>
+
+<div class="container">
+<div class="box">
+
+    <input type="text" id="task" placeholder="Enter Task">
+
+    <select id="priority">
+        <option value="">Select Priority</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+    </select>
+
+    <button onclick="addTask()">Add Task</button>
+
+    <p id="msg"></p>
+
+    <ul id="list"></ul>
+
+</div>
+</div>
+
+<script>
+function addTask() {
+    let task = document.getElementById("task").value;
+    let priority = document.getElementById("priority").value;
+    let msg = document.getElementById("msg");
+
+    if (task === "" || priority === "") {
+        msg.innerHTML = "Please fill all fields!";
+        msg.style.color = "red";
+        return;
+    }
+
+    msg.innerHTML = "";
+
+    let li = document.createElement("li");
+    li.classList.add(priority);
+
+    li.innerHTML = task + 
+    " <button onclick='this.parentElement.remove()'>X</button>";
+
+    document.getElementById("list").appendChild(li);
+
+    document.getElementById("task").value = "";
+    document.getElementById("priority").value = "";
+}
+</script>
+
+</body>
+</html>
